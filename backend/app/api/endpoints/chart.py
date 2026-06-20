@@ -1,10 +1,13 @@
 """Chart generation endpoints."""
 
+import uuid
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, status
 
 from app.core.exceptions import DataProcessingError, SessionNotFoundError
+from app.db.models import ChartConfig as ChartConfigModel
+from app.db.session import AsyncSessionLocal
 from app.models.schemas import ChartConfig, ErrorResponse, SeriesData
 from app.services.chart_generator import ChartGenerator
 from app.services.session_manager import session_manager
@@ -44,7 +47,7 @@ async def generate_chart(config: ChartConfig) -> dict[str, Any]:
     """
     try:
         statistics_series = None
-        session = session_manager.get_session(config.session_id)
+        session = await session_manager.get_session(config.session_id)
         session_data = session["data"]
 
         if not session_data:
@@ -95,6 +98,25 @@ async def generate_chart(config: ChartConfig) -> dict[str, Any]:
 
         # Export to JSON for frontend
         chart_json = generator.export_to_json(fig)
+
+        # Persist chart configuration for history
+        try:
+            async with AsyncSessionLocal() as db:
+                db.add(
+                    ChartConfigModel(
+                        session_id=uuid.UUID(config.session_id),
+                        chart_type=config.chart_type.value,
+                        show_legend=config.show_legend,
+                        show_defined_points=config.show_defined_points,
+                        show_p10=config.show_p10,
+                        show_p50=config.show_p50,
+                        show_p90=config.show_p90,
+                        series_config=[s.model_dump() for s in config.series_config] if config.series_config else None,
+                    )
+                )
+                await db.commit()
+        except Exception:
+            pass
 
         return {
             "chart": chart_json,

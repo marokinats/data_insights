@@ -45,7 +45,7 @@ async def export_csv(session_id: str) -> StreamingResponse:
         HTTPException: If session is not found
     """
     try:
-        session = session_manager.get_session(session_id)
+        session = await session_manager.get_session(session_id)
         session_data = session["data"]
 
         if not session_data:
@@ -106,7 +106,7 @@ async def export_data(
         HTTPException: If session not found or format is invalid
     """
     try:
-        session = session_manager.get_session(session_id)
+        session = await session_manager.get_session(session_id)
         session_data = session["data"]
 
         if not session_data:
@@ -185,7 +185,7 @@ async def export_html(session_id: str) -> Response:
         HTML file
     """
     try:
-        session = session_manager.get_session(session_id)
+        session = await session_manager.get_session(session_id)
         session_data = session["data"]
 
         if not session_data:

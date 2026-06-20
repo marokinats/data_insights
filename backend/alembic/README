@@ -1,0 +1,28 @@
+Generic single-database configuration.
+
+## Running migrations
+
+```bash
+# Apply all migrations
+poetry run alembic upgrade head
+
+# Rollback one step
+poetry run alembic downgrade -1
+
+# Check current revision
+poetry run alembic current
+```
+
+## Database tables
+
+| Table | Description |
+|---|---|
+| `analysis_sessions` | Uploaded CSV files with parsed series and statistics (stored as JSONB) |
+| `chart_configs` | Chart display settings per session (type, legend, P10/P50/P90 toggles) |
+| `ai_insights` | Cached AI-generated production analysis texts per session |
+
+## Migrations
+
+| Revision | Description |
+|---|---|
+| `0001` | Initial schema — all three tables |

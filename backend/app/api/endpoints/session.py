@@ -27,10 +27,10 @@ async def reset_session(session_id: str) -> Response:
         HTTPException: If session is not found
     """
     try:
-        if not session_manager.session_exists(session_id):
+        if not await session_manager.session_exists(session_id):
             raise SessionNotFoundError(session_id)
 
-        session_manager.delete_session(session_id)
+        await session_manager.delete_session(session_id)
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     except SessionNotFoundError as e:
@@ -58,7 +58,7 @@ async def get_session_status(session_id: str) -> dict[str, str]:
         HTTPException: If session is not found
     """
     try:
-        session = session_manager.get_session(session_id)
+        session = await session_manager.get_session(session_id)
 
         return {
             "session_id": session_id,

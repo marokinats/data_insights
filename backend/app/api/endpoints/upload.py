@@ -91,12 +91,13 @@ async def upload_csv(file: UploadFile = File(...)) -> UploadResponse:
 
         session_id = session_manager.create_session(file.filename)
         session_data = {
-            "processed_df": processed_df.to_dict(),
-            "series_names": series_names,
             "series_list": [s.model_dump() for s in series_list],
             "statistics": stats,
+            "raw_csv": content,
+            "series_count": len(series_names),
+            "total_rows": len(processed_df),
         }
-        session_manager.update_session_data(session_id, session_data)
+        await session_manager.update_session_data(session_id, session_data)
 
         return UploadResponse(
             session_id=session_id,

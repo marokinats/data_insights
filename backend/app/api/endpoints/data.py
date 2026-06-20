@@ -31,7 +31,7 @@ async def get_processed_data(session_id: str) -> ProcessedData:
         HTTPException: If session is not found
     """
     try:
-        session = session_manager.get_session(session_id)
+        session = await session_manager.get_session(session_id)
         session_data = session["data"]
 
         if not session_data:

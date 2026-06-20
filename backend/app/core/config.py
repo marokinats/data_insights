@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     # Session
     SESSION_EXPIRE_MINUTES: int = 60
 
+    # Database
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/data_insights"
+
     # Data Processing
     MONTHS_TO_DAYS_MULTIPLIER: float = 30.42  # Average days per month
     HOURS_TO_DAYS_DENOMINATOR: int = 24
