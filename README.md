@@ -1,6 +1,12 @@
 # Data Insights
 
-A web-based application for processing time-series data from CSV files, performing statistical analysis, and generating interactive visualizations.
+A web-based application for processing time-series data from CSV files, performing statistical analysis, generating interactive visualizations, and AI-powered production insights.
+
+## Screenshots
+
+![Upload File](docs/screenshots/upload_file.png)
+![Chart view](docs/screenshots/chart_view.png)
+![AI Insights panel](docs/screenshots/ai_insights.png)
 
 ## Features
 
@@ -10,6 +16,7 @@ A web-based application for processing time-series data from CSV files, performi
 - Interactive charts (line and cumulative)
 - Customizable visualizations
 - Export to PDF, PNG, and CSV
+- **AI production analysis** — LLM-generated interpretation of well data via Groq
 
 ## Project Structure
 
@@ -30,6 +37,8 @@ data_insights/
 - FastAPI
 - Pandas & NumPy
 - Plotly
+- SQLAlchemy + PostgreSQL
+- Groq SDK (LLM integration)
 
 ### Frontend
 
@@ -43,7 +52,7 @@ data_insights/
 - Python 3.11+
 - Node.js 18+
 - Poetry
-- Docker
+- PostgreSQL 14+
 
 ## Quick Start
 
@@ -52,6 +61,13 @@ data_insights/
 ```bash
 cd backend
 poetry install
+
+# Copy and fill in your credentials
+cp .env.example .env
+
+# Apply DB migrations
+poetry run alembic upgrade head
+
 poetry run uvicorn app.main:app --reload
 ```
 

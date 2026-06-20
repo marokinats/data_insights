@@ -4,6 +4,7 @@ import { FileTextOutlined } from '@ant-design/icons';
 import { Layout, Space, Typography } from 'antd';
 
 import { ChartViewer } from './components/Chart/ChartViewer';
+import { InsightPanel } from './components/InsightPanel/InsightPanel';
 import { Toolbar } from './components/Toolbar/Toolbar';
 import { FileUploader } from './components/Upload/FileUploader';
 import { useAppSelector } from './store/hooks';
@@ -39,6 +40,7 @@ const App: React.FC = () => {
               <>
                 <FileUploader />
                 <ChartViewer />
+                <InsightPanel />
               </>
             )}
           </Space>

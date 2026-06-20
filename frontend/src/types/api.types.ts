@@ -77,3 +77,10 @@ export interface ErrorResponse {
   error_code?: string;
   timestamp?: string;
 }
+
+export interface InsightResponse {
+  insight_type: string;
+  insight_text: string;
+  cached: boolean;
+  model: string;
+}

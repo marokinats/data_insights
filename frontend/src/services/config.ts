@@ -15,4 +15,5 @@ export const API_ENDPOINTS = {
   EXPORT_HTML: (sessionId: string) => `${API_VERSION}/export/html/${sessionId}`,
   SESSION_DELETE: (sessionId: string) => `${API_VERSION}/session/${sessionId}`,
   SESSION_STATUS: (sessionId: string) => `${API_VERSION}/session/${sessionId}/status`,
+  INSIGHTS: (sessionId: string) => `${API_VERSION}/insights/${sessionId}`,
 } as const;

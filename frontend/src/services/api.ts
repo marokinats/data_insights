@@ -8,6 +8,7 @@ import type {
   ChartResponse,
   ErrorResponse,
   ExportFormat,
+  InsightResponse,
   ProcessedData,
   UploadResponse,
 } from '../types/api.types';
@@ -132,6 +133,14 @@ class ApiService {
    */
   async getSessionStatus(sessionId: string): Promise<any> {
     const response = await this.client.get(API_ENDPOINTS.SESSION_STATUS(sessionId));
+    return response.data;
+  }
+
+  /**
+   * Get AI production insight for a session
+   */
+  async getInsight(sessionId: string): Promise<InsightResponse> {
+    const response = await this.client.post<InsightResponse>(API_ENDPOINTS.INSIGHTS(sessionId));
     return response.data;
   }
 
