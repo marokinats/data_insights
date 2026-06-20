@@ -3,6 +3,7 @@
  */
 import { configureStore } from '@reduxjs/toolkit';
 
+import aiReducer from './slices/aiSlice';
 import chartReducer from './slices/chartSlice';
 import sessionReducer from './slices/sessionSlice';
 import uiReducer from './slices/uiSlice';
@@ -12,6 +13,7 @@ export const store = configureStore({
     session: sessionReducer,
     chart: chartReducer,
     ui: uiReducer,
+    ai: aiReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

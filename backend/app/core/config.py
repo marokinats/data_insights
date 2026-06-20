@@ -12,7 +12,7 @@ class Settings(BaseSettings):
 
     # App
     APP_NAME: str = "Data Insights API"
-    APP_VERSION: str = "0.1.0"
+    APP_VERSION: str = "0.2.0"
     DEBUG: bool = True
 
     # Env
@@ -31,6 +31,14 @@ class Settings(BaseSettings):
 
     # Session
     SESSION_EXPIRE_MINUTES: int = 60
+
+    # Database
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/data_insights"
+
+    # AI
+    LLM_API_KEY: str = ""
+    LLM_BASE_URL: str = ""
+    LLM_MODEL: str = "llama-3.1-8b-instant"
 
     # Data Processing
     MONTHS_TO_DAYS_MULTIPLIER: float = 30.42  # Average days per month
